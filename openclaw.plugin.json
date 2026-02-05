@@ -1,0 +1,30 @@
+{
+  "id": "gmail",
+  "name": "Gmail Integration",
+  "description": "Gmail tools for sending and reading emails per agent",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "agents": {
+        "type": "object",
+        "description": "Per-agent Gmail configuration",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "credentialsPath": {
+              "type": "string",
+              "description": "Path to Gmail OAuth credentials JSON file"
+            },
+            "tokenPath": {
+              "type": "string",
+              "description": "Path to Gmail OAuth token JSON file"
+            }
+          },
+          "required": ["credentialsPath", "tokenPath"]
+        }
+      }
+    },
+    "required": ["agents"]
+  }
+}
